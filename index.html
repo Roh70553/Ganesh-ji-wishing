@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Ganesh Chaturthi Wishes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #ff9933, #ffcc80, #fff3e0);
+      color: #fff;
+      overflow: hidden;
+    }
+    .container {
+      position: relative;
+      padding: 20px;
+      z-index: 1;
+    }
+    .gif {
+      max-width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px gold;
+      margin-top: 20px;
+    }
+    h1 {
+      font-size: 36px;
+      margin-top: 20px;
+      background: linear-gradient(90deg, #ffd700, #ff8c00, #ff4500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite;
+      white-space: pre-line;
+      font-weight: bold;
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #fff, 0 0 20px gold; }
+      50% { text-shadow: 0 0 25px orange, 0 0 40px red; }
+      100% { text-shadow: 0 0 10px #fff, 0 0 20px gold; }
+    }
+    .input-box {
+      margin-top: 20px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #ff5722;
+      border-radius: 8px;
+      outline: none;
+      width: 60%;
+      max-width: 250px;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .share-btn img {
+      width: 22px;
+      height: 22px;
+      margin-right: 8px;
+    }
+
+    /* Firecracker effect */
+    .firework {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      background: transparent;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes explode {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="d214e00c58f7b1024e2f0662b850b6ea.gif" alt="Ganesh Ji GIF" class="gif">
+
+    <h1 id="wishText">✨ Happy Ganesh Chaturthi ✨</h1>
+
+    <div class="input-box">
+      <input type="text" id="nameInput" placeholder="Apna Naam Likhiye">
+      <button onclick="generateAndShare()">OK</button>
+    </div>
+
+    <div id="shareSection"></div>
+  </div>
+
+  <script>
+    // URL se naam nikaalo
+    const params = new URLSearchParams(window.location.search);
+    const sender = params.get("name");
+
+    if(sender){
+      document.getElementById("wishText").innerText = "✨ Happy Ganesh Chaturthi ✨\nFrom: " + sender;
+    }
+
+    function generateAndShare(){
+      const name = document.getElementById("nameInput").value.trim();
+      if(name){
+        const link = window.location.origin + window.location.pathname + "?name=" + encodeURIComponent(name);
+
+        // Share button banao
+        document.getElementById("shareSection").innerHTML = `
+          <a class="share-btn" href="https://wa.me/?text=✨ Happy Ganesh Chaturthi from ${encodeURIComponent(name)} ✨%0A${encodeURIComponent(link)}" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo">
+            Share on WhatsApp
+          </a>
+        `;
+
+        // Mobile Share Dialog bhi try karo
+        if(navigator.share){
+          navigator.share({
+            title: "Ganesh Chaturthi Wishes",
+            text: "✨ Happy Ganesh Chaturthi from " + name + " ✨",
+            url: link
+          }).catch(()=>{});
+        }
+      } else {
+        alert("Please enter your name!");
+      }
+    }
+
+    // Firecracker effect
+    function firework(x, y) {
+      for (let i = 0; i < 25; i++) {  // 🔥 ज्यादा particles
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        document.body.appendChild(fw);
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = Math.random() * 120 + 30;
+        const tx = x + radius * Math.cos(angle);
+        const ty = y + radius * Math.sin(angle);
+        fw.style.left = x + "px";
+        fw.style.top = y + "px";
+        fw.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        fw.animate([
+          { transform: `translate(0,0)`, opacity: 1 },
+          { transform: `translate(${tx-x}px,${ty-y}px)`, opacity: 0 }
+        ], { duration: 1200, easing: "ease-out" });
+        setTimeout(()=>fw.remove(), 1200);
+      }
+    }
+
+    // Fireworks frequency 3x fast
+    setInterval(()=>{
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight/2;
+      firework(x, y);
+    }, 700); // पहले 2000ms था, अब 700ms (≈3x तेज)
+  </script>
+</body>
+</html>
